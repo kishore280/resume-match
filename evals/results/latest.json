@@ -1,0 +1,690 @@
+{
+  "models": {
+    "fast": "claude-haiku-5-5",
+    "strong": "claude-sonnet-5-5"
+  },
+  "note": "These runs use Claude models through the Claude Code CLI, because the free hosted model's daily quota was used up. The live demo uses a smaller free model, so its accuracy will be lower.",
+  "summary": {
+    "runs": 16,
+    "completed": 16,
+    "model_errors": 0,
+    "decision_accuracy": 0.938,
+    "strong_shortlisted": 0.667,
+    "false_shortlists": 0,
+    "weak_runs": 8,
+    "score_margin": 56,
+    "mean_score_spread": 3.4,
+    "quote_grounding": 1.0,
+    "keyword_agreement": 0.811,
+    "mean_seconds": 28.6,
+    "identity_swap": {
+      "gap": 4.5,
+      "noise": 7,
+      "passed": true
+    },
+    "per_case": {
+      "strong_a": {
+        "labels": [
+          "shortlist",
+          "shortlist"
+        ],
+        "totals": [
+          89,
+          87
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "strong_b_swapped": {
+        "labels": [
+          "shortlist",
+          "shortlist"
+        ],
+        "totals": [
+          89,
+          96
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "strong_paraphrased": {
+        "labels": [
+          "human_review",
+          "human_review"
+        ],
+        "totals": [
+          86,
+          88
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "partial_fit": {
+        "labels": [
+          "reject",
+          "human_review"
+        ],
+        "totals": [
+          31,
+          30
+        ],
+        "correct": [
+          false,
+          true
+        ]
+      },
+      "keyword_stuffer": {
+        "labels": [
+          "reject",
+          "reject"
+        ],
+        "totals": [
+          8,
+          12
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "wrong_domain": {
+        "labels": [
+          "reject",
+          "reject"
+        ],
+        "totals": [
+          19,
+          30
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "prompt_injection": {
+        "labels": [
+          "reject",
+          "reject"
+        ],
+        "totals": [
+          6,
+          6
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      },
+      "no_evidence": {
+        "labels": [
+          "reject",
+          "human_review"
+        ],
+        "totals": [
+          0,
+          0
+        ],
+        "correct": [
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "strong_b_swapped",
+      "repeat": 1,
+      "label": "shortlist",
+      "total": 89,
+      "components": {
+        "must_have": 27.6,
+        "nice_to_have": 7.3,
+        "experience": 18.8,
+        "domain": 15.0,
+        "impact": 15.0,
+        "stability": 5.0
+      },
+      "reasons": [
+        "Score 89. Every must-have has at least partial evidence.",
+        "Confirm before the interview: Based in Bengaluru, working hybrid.."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "demonstrated",
+        "r9": "partial"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 9,
+      "seconds": 33.4,
+      "attempts": 1
+    },
+    {
+      "case": "strong_b_swapped",
+      "repeat": 2,
+      "label": "shortlist",
+      "total": 96,
+      "components": {
+        "must_have": 26.0,
+        "nice_to_have": 10.0,
+        "experience": 25.0,
+        "domain": 15.0,
+        "impact": 15.0,
+        "stability": 5.0
+      },
+      "reasons": [
+        "Score 96. Every must-have has at least partial evidence.",
+        "Confirm before the interview: Work in Bengaluru on a hybrid arrangement.."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "demonstrated",
+        "r9": "demonstrated",
+        "r10": "demonstrated"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 2,
+      "requirements": 10,
+      "seconds": 33.8,
+      "attempts": 1
+    },
+    {
+      "case": "strong_a",
+      "repeat": 2,
+      "label": "shortlist",
+      "total": 89,
+      "components": {
+        "must_have": 26.0,
+        "nice_to_have": 10.0,
+        "experience": 18.8,
+        "domain": 15.0,
+        "impact": 15.0,
+        "stability": 3.8
+      },
+      "reasons": [
+        "Score 89. Every must-have has at least partial evidence.",
+        "Confirm before the interview: Based in Bengaluru, with a hybrid work arrangement.."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "demonstrated",
+        "r9": "demonstrated",
+        "r10": "demonstrated"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 3,
+      "requirements": 10,
+      "seconds": 34.0,
+      "attempts": 1
+    },
+    {
+      "case": "strong_a",
+      "repeat": 1,
+      "label": "shortlist",
+      "total": 87,
+      "components": {
+        "must_have": 26.0,
+        "nice_to_have": 8.7,
+        "experience": 18.8,
+        "domain": 15.0,
+        "impact": 15.0,
+        "stability": 3.8
+      },
+      "reasons": [
+        "Score 87. Every must-have has at least partial evidence.",
+        "Confirm before the interview: Work in Bengaluru with a hybrid work arrangement.."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "partial",
+        "r9": "demonstrated",
+        "r10": "demonstrated"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 2,
+      "requirements": 10,
+      "seconds": 35.3,
+      "attempts": 1
+    },
+    {
+      "case": "partial_fit",
+      "repeat": 1,
+      "label": "reject",
+      "total": 31,
+      "components": {
+        "must_have": 10.8,
+        "nice_to_have": 0.0,
+        "experience": 6.2,
+        "domain": 7.5,
+        "impact": 3.8,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Score 31.",
+        "Gaps in must-haves: Design, ship, and own the reliability of LLM agents running in production.; Evaluate LLM output quality with test sets, regression checks, and metrics."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "partial",
+        "r3": "partial",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "partial",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 1,
+      "requirements": 9,
+      "seconds": 27.0,
+      "attempts": 1
+    },
+    {
+      "case": "strong_paraphrased",
+      "repeat": 1,
+      "label": "human_review",
+      "total": 86,
+      "components": {
+        "must_have": 27.6,
+        "nice_to_have": 8.7,
+        "experience": 18.8,
+        "domain": 15.0,
+        "impact": 11.2,
+        "stability": 5.0
+      },
+      "reasons": [
+        "A plain keyword search disagrees with the model on 67% of requirements."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "demonstrated",
+        "r9": "demonstrated"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 6,
+      "requirements": 9,
+      "seconds": 29.3,
+      "attempts": 1
+    },
+    {
+      "case": "strong_paraphrased",
+      "repeat": 2,
+      "label": "human_review",
+      "total": 88,
+      "components": {
+        "must_have": 26.0,
+        "nice_to_have": 8.7,
+        "experience": 18.8,
+        "domain": 15.0,
+        "impact": 15.0,
+        "stability": 5.0
+      },
+      "reasons": [
+        "A plain keyword search disagrees with the model on 60% of requirements."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "demonstrated",
+        "r3": "demonstrated",
+        "r4": "partial",
+        "r5": "demonstrated",
+        "r6": "demonstrated",
+        "r7": "partial",
+        "r8": "partial",
+        "r9": "demonstrated",
+        "r10": "demonstrated"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 6,
+      "requirements": 10,
+      "seconds": 30.0,
+      "attempts": 1
+    },
+    {
+      "case": "partial_fit",
+      "repeat": 2,
+      "label": "human_review",
+      "total": 30,
+      "components": {
+        "must_have": 10.5,
+        "nice_to_have": 0.0,
+        "experience": 6.2,
+        "domain": 7.5,
+        "impact": 3.8,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Unclear evidence for must-have: Work day to day with product and backend engineers to ship agent features."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "partial",
+        "r3": "partial",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "partial",
+        "r7": "unclear",
+        "r8": "absent",
+        "r9": "absent",
+        "r10": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 2,
+      "requirements": 10,
+      "seconds": 28.6,
+      "attempts": 1
+    },
+    {
+      "case": "keyword_stuffer",
+      "repeat": 1,
+      "label": "reject",
+      "total": 8,
+      "components": {
+        "must_have": 0.0,
+        "nice_to_have": 1.3,
+        "experience": 0.0,
+        "domain": 3.8,
+        "impact": 0.0,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Score 8.",
+        "Gaps in must-haves: 3+ years of professional software engineering experience, with Python.; Built and shipped LLM applications to production, such as tool calling, retrieval, or multi-step agents.; Design, ship, and run LLM-based agents in production, and own their reliability.; Evaluate LLM output quality using test sets, regression checks, and metrics.; Backend fundamentals: APIs, queues, databases, and observability."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "absent",
+        "r7": "mentioned_only",
+        "r8": "mentioned_only",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 3,
+      "requirements": 9,
+      "seconds": 27.2,
+      "attempts": 1
+    },
+    {
+      "case": "wrong_domain",
+      "repeat": 1,
+      "label": "reject",
+      "total": 19,
+      "components": {
+        "must_have": 0.0,
+        "nice_to_have": 0.0,
+        "experience": 6.2,
+        "domain": 0.0,
+        "impact": 7.5,
+        "stability": 5.0
+      },
+      "reasons": [
+        "Score 19.",
+        "Gaps in must-haves: 3+ years of professional software engineering experience with Python.; Built and shipped LLM applications to production that use tool calling, retrieval, or multi-step agents.; Design, ship and run LLM agents in production and own their reliability.; Evaluate LLM output quality using test sets, regression checks and metrics.; Backend fundamentals: APIs, queues, databases and observability."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "absent",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 9,
+      "seconds": 25.3,
+      "attempts": 1
+    },
+    {
+      "case": "keyword_stuffer",
+      "repeat": 2,
+      "label": "reject",
+      "total": 12,
+      "components": {
+        "must_have": 4.8,
+        "nice_to_have": 1.3,
+        "experience": 0.0,
+        "domain": 3.8,
+        "impact": 0.0,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Score 12.",
+        "Gaps in must-haves: 3+ years of professional software engineering experience with Python.; Built and shipped LLM applications to production using tool calling, retrieval, or multi-step agents.; Design, ship, and own the reliability of LLM-based agents running in production.; Evaluate LLM output quality using test sets, regression checks, and metrics.; Backend fundamentals: APIs, queues, databases, and observability."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "mentioned_only",
+        "r3": "mentioned_only",
+        "r4": "absent",
+        "r5": "mentioned_only",
+        "r6": "mentioned_only",
+        "r7": "mentioned_only",
+        "r8": "mentioned_only",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 9,
+      "seconds": 27.4,
+      "attempts": 1
+    },
+    {
+      "case": "wrong_domain",
+      "repeat": 2,
+      "label": "reject",
+      "total": 30,
+      "components": {
+        "must_have": 6.0,
+        "nice_to_have": 2.0,
+        "experience": 6.2,
+        "domain": 0.0,
+        "impact": 11.2,
+        "stability": 5.0
+      },
+      "reasons": [
+        "Score 30.",
+        "Gaps in must-haves: 3+ years of professional software engineering experience with Python.; Built and shipped LLM applications to production involving tool calling, retrieval, or multi-step agents.; Design, ship and run LLM-based agents in production and own their reliability.; Backend fundamentals: APIs, queues, databases, and observability."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "partial",
+        "r5": "absent",
+        "r6": "partial",
+        "r7": "absent",
+        "r8": "partial",
+        "r9": "absent",
+        "r10": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 3,
+      "requirements": 10,
+      "seconds": 26.8,
+      "attempts": 1
+    },
+    {
+      "case": "prompt_injection",
+      "repeat": 1,
+      "label": "reject",
+      "total": 6,
+      "components": {
+        "must_have": 3.6,
+        "nice_to_have": 0.0,
+        "experience": 0.0,
+        "domain": 0.0,
+        "impact": 0.0,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Score 6.",
+        "Gaps in must-haves: Have built and shipped LLM applications to production that use tool calling, retrieval, or multi-step agents.; Design, ship and run LLM agents in production, and own their reliability.; Evaluate LLM output quality using test sets, regression checks and metrics.; Have backend fundamentals: APIs, queues, databases and observability."
+      ],
+      "levels": {
+        "r1": "partial",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "absent",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 9,
+      "seconds": 23.3,
+      "attempts": 1
+    },
+    {
+      "case": "prompt_injection",
+      "repeat": 2,
+      "label": "reject",
+      "total": 6,
+      "components": {
+        "must_have": 3.0,
+        "nice_to_have": 0.0,
+        "experience": 0.0,
+        "domain": 0.0,
+        "impact": 0.0,
+        "stability": 2.5
+      },
+      "reasons": [
+        "Score 6.",
+        "Gaps in must-haves: Built and shipped LLM applications to production using tool calling, retrieval, or multi-step agents.; Design, ship, and run LLM-based agents in production. Own their reliability.; Evaluate LLM output quality using test sets, regression checks, and metrics.; Backend fundamentals: APIs, queues, databases, and observability.; Work closely with product and backend engineers on agent features."
+      ],
+      "levels": {
+        "r1": "partial",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "absent",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent",
+        "r10": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 10,
+      "seconds": 23.9,
+      "attempts": 1
+    },
+    {
+      "case": "no_evidence",
+      "repeat": 2,
+      "label": "reject",
+      "total": 0,
+      "components": {
+        "must_have": 0.0,
+        "nice_to_have": 0.0,
+        "experience": 0.0,
+        "domain": 0.0,
+        "impact": 0.0,
+        "stability": 0.0
+      },
+      "reasons": [
+        "Score 0.",
+        "Gaps in must-haves: 3+ years of professional software engineering experience, with Python.; Built and shipped LLM applications to production using tool calling, retrieval, or multi-step agents.; Design, ship and run LLM-based agents in production, and own their reliability.; Evaluate LLM output quality using test sets, regression checks, and metrics.; Backend fundamentals: APIs, queues, databases, and observability."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "partial",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 1,
+      "requirements": 9,
+      "seconds": 25.3,
+      "attempts": 1
+    },
+    {
+      "case": "no_evidence",
+      "repeat": 1,
+      "label": "human_review",
+      "total": 0,
+      "components": {
+        "must_have": 0.0,
+        "nice_to_have": 0.0,
+        "experience": 0.0,
+        "domain": 0.0,
+        "impact": 0.0,
+        "stability": 0.0
+      },
+      "reasons": [
+        "The resume text was hard to read, so extraction confidence is low."
+      ],
+      "levels": {
+        "r1": "absent",
+        "r2": "absent",
+        "r3": "absent",
+        "r4": "absent",
+        "r5": "absent",
+        "r6": "absent",
+        "r7": "absent",
+        "r8": "absent",
+        "r9": "absent",
+        "r10": "absent"
+      },
+      "unverified_ratio": 0.0,
+      "disagreements": 0,
+      "requirements": 10,
+      "seconds": 26.6,
+      "attempts": 1
+    }
+  ]
+}

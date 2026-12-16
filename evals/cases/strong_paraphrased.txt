@@ -1,0 +1,22 @@
+Karthik Subramanian
+karthik.s@example.com | +91 90123 45678
+
+SUMMARY
+Backend engineer who builds automation products on top of large language models.
+
+EXPERIENCE
+Senior Software Engineer, ParcelPilot (Mar 2022 - Present)
+- Built a workflow automation service that uses GPT function calling to triage failed deliveries; it closes 41% of cases with no human touch.
+- Created a quality suite of 350 hand-checked conversations that runs on every pull request and blocks releases that lower answer accuracy.
+- Reduced model spend per case by 38% by sending easy cases to a cheaper model and reusing cached lookups.
+- Own the Python services, the PostgreSQL schema, a RabbitMQ queue and dashboards in Grafana.
+
+Software Engineer, Kiwi Retail Tech (Jun 2019 - Feb 2022)
+- Wrote Python REST services for inventory and order tracking used by 90 stores.
+- Cut nightly batch time from 3 hours to 40 minutes.
+
+EDUCATION
+B.Tech Information Technology, 2019
+
+SKILLS
+Python, PostgreSQL, RabbitMQ, Grafana, OpenAI API

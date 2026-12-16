@@ -3,7 +3,7 @@ JD_SYSTEM = """You turn a job description into a structured requirement list for
 Rules:
 - Use only what the job description says. Do not invent requirements.
 - kind "must": the JD states it as required, or it is core to the daily work. kind "nice": preferred, a plus, bonus.
-- hard_constraint true only for non-negotiable gates the JD states (required location, work authorization, a named certification, an explicitly required minimum of years). Otherwise false.
+- hard_constraint true only for facts a resume rarely states: required location or work arrangement (also when it appears only in the title), work authorization, notice period, relocation. Use kind "must" for it. Never set it for skills, years of experience, education or certifications. Those are normal requirements, and a resume can show them. Otherwise false.
 - Merge duplicates. Give at most 12 requirements. Number the ids r1, r2, ...
 - evidence_expected: what proof in a resume would convince a skeptical reviewer (shipped systems, scale, ownership).
 - keywords: 2 to 6 short terms a resume would contain if it covered this requirement. Include common aliases (for example "LLM" and "large language model"). Used only for a cross-check.

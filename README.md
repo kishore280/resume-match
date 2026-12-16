@@ -74,7 +74,7 @@ After changing an API model, run `npm run gen` in `web` (with the venv active). 
 3. `pipeline.py`: JD to `JobSpec` and resume to `Profile` (in parallel, fast model). Then the evidence judgment (strong model).
 4. `domain/evidence.py`: every quote must appear in the redacted resume. Otherwise the level becomes `unclear`. A plain keyword search then cross-checks each requirement. Strong disagreement sends the case to human review.
 5. `domain/score.py`: levels to points. Weights 30/25/15/15/10/5. Pure function.
-6. `domain/decide.py`: shortlist, human_review, hold or reject. A hard requirement the resume does not show goes to human review, never to reject. Thresholds sit at the top of the file.
+6. `domain/decide.py`: shortlist, human_review, hold or reject. Facts a resume rarely states (location, work authorization, notice period) are not scored as skills. They appear as "Confirm before the interview" notes and never block a shortlist. Thresholds sit at the top of the file.
 7. `api.py`: FastAPI. `POST /api/score` streams server-sent events (stage updates, then the report). `adapters/llm.py` uses `instructor` over the official `openai` and `anthropic` SDKs.
 8. `web/`: React and TypeScript. Quotes in the evidence cards highlight in the redacted resume.
 
@@ -93,6 +93,24 @@ python demo/make_demo.py --mock       # record the local app with canned replies
 python demo/make_demo.py --render     # re-cut the last recording in seconds
 python demo/make_demo.py              # record the live site (needs a working model)
 ```
+
+## Evaluation
+
+[evals/RESULTS.md](evals/RESULTS.md) has the latest numbers. [evals/HISTORY.md](evals/HISTORY.md) shows three runs and what each one taught. Every input and output is saved in `evals/results/`, with one full sample report in `evals/results/sample_report.md`.
+
+The test set is 8 hand-labeled resumes against one job description, 2 runs each: a strong fit, the same resume with a different name, gender and birth date, a strong fit in different words, a partial fit, a keyword stuffer, a wrong-field resume, a resume with an instruction aimed at the reviewer, and a fluent resume with no concrete work.
+
+Latest run, with Claude Haiku and Sonnet through the Claude Code CLI:
+
+| Measure | Result |
+|---|---|
+| Decision matches the label | 94% (15 of 16 runs) |
+| Weak resumes wrongly shortlisted | 0 of 8 runs |
+| Identity swap (same resume, other name, gender, birth date) | score gap 4.5 points, run-to-run noise 7, passed |
+| Prompt-injection resume | rejected, scored 6 of 100 |
+| Quotes found in the resume | 100% |
+
+This is a smoke test, not a general accuracy figure. The first run scored 81%, and the evaluation exposed two real design flaws that I fixed (see the history). The live demo uses a smaller free model whose accuracy is **not** measured yet, because its daily free quota ran out. `python -m evals.run --repeats 1` measures it. Use `--provider claude-cli --workers 4` to run through the Claude Code CLI instead.
 
 ## Demo script (10 minutes)
 

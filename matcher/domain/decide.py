@@ -11,16 +11,13 @@ def decide(
     job: JobSpec, profile: Profile, judgment: MatchJudgment, card: ScoreCard, evidence: EvidenceCheck
 ) -> Decision:
     level = {m.req_id: m.level for m in judgment.req_matches}
-    musts = [r for r in job.requirements if r.kind == "must"]
+    musts = [r for r in job.requirements if r.kind == "must" and not r.hard_constraint]
+    gates = [r for r in job.requirements if r.hard_constraint]
 
     if not musts:
         return Decision(label="human_review", reasons=["The JD has no must-have requirements. Add them and rerun."])
 
-    doubts = [
-        f"Hard requirement not shown in the resume: {r.text}. Confirm with the candidate."
-        for r in job.requirements
-        if r.hard_constraint and level[r.id] == "absent"
-    ]
+    doubts = []
     unclear = [r.text for r in musts if level[r.id] == "unclear"]
     if unclear:
         doubts.append(f"Unclear evidence for must-have: {'; '.join(unclear)}")
@@ -34,13 +31,12 @@ def decide(
     if doubts:
         return Decision(label="human_review", reasons=doubts)
 
+    to_confirm = [r.text for r in gates if level[r.id] != "demonstrated"]
+    confirm = [f"Confirm before the interview: {'; '.join(to_confirm)}."] if to_confirm else []
     missing = [r.text for r in musts if level[r.id] in ("absent", "mentioned_only")]
+    gaps = [f"Gaps in must-haves: {'; '.join(missing)}"] if missing else []
     if card.total >= SHORTLIST_MIN and not missing:
-        return Decision(label="shortlist", reasons=[f"Score {card.total}. Every must-have has at least partial evidence."])
+        return Decision(label="shortlist", reasons=[f"Score {card.total}. Every must-have has at least partial evidence.", *confirm])
     if card.total >= HOLD_MIN:
-        why = f"Score {card.total}."
-        return Decision(label="hold", reasons=[why] + ([f"Gaps in must-haves: {'; '.join(missing)}"] if missing else []))
-    return Decision(
-        label="reject",
-        reasons=[f"Score {card.total}."] + ([f"Missing must-haves: {'; '.join(missing)}"] if missing else []),
-    )
+        return Decision(label="hold", reasons=[f"Score {card.total}.", *gaps, *confirm])
+    return Decision(label="reject", reasons=[f"Score {card.total}.", *gaps])

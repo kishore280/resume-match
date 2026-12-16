@@ -63,14 +63,37 @@ def test_missing_requirement_judgment_is_marked_unclear():
     assert {m.req_id: m.level for m in r.judgment.req_matches}["r2"] == "unclear"
 
 
-def test_hard_constraint_not_shown_goes_to_human_review():
+def _decide_with_location_gate(skill_levels: list[str]):
     job = JobSpec.model_validate(
-        {"title": "t", "requirements": [{"id": "r1", "text": "Onsite in Pune", "kind": "must", "hard_constraint": True}]}
+        {
+            "title": "t",
+            "requirements": [
+                {"id": "r1", "text": "Based in Pune", "kind": "must", "hard_constraint": True},
+                {"id": "r2", "text": "Python", "kind": "must"},
+                {"id": "r3", "text": "Evaluation", "kind": "must"},
+            ],
+        }
     )
-    j = MatchJudgment.model_validate(judgment(["absent"], []))
+    strong = skill_levels[0] == "demonstrated"
+    j = MatchJudgment.model_validate(judgment(["absent", *skill_levels], [QUOTE], rating=4 if strong else 0))
     clean = EvidenceCheck(unverified_ratio=0, disagreements=[], warnings=[])
-    d = decide(job, Profile(parse_confidence=1), j, score(job, j), clean)
-    assert d.label == "human_review" and "Confirm with the candidate" in d.reasons[0]
+    return job, j, decide(job, Profile(parse_confidence=1), j, score(job, j), clean)
+
+
+def test_a_fact_the_resume_does_not_state_is_a_note_and_does_not_block_a_shortlist():
+    _, _, d = _decide_with_location_gate(["demonstrated", "demonstrated"])
+    assert d.label == "shortlist"
+    assert any("Confirm before the interview: Based in Pune" in r for r in d.reasons)
+
+
+def test_a_fact_the_resume_does_not_state_does_not_save_a_candidate_who_fails_on_the_score():
+    _, _, d = _decide_with_location_gate(["absent", "absent"])
+    assert d.label == "reject"
+
+
+def test_hard_constraints_are_not_scored_as_skill_evidence():
+    job, j, _ = _decide_with_location_gate(["demonstrated", "demonstrated"])
+    assert score(job, j).components["must_have"].points == 30.0
 
 
 def test_quotes_match_through_typography_and_whitespace():

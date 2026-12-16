@@ -12,7 +12,7 @@ CREDIT: dict[Level, float] = {
 
 
 def _requirement_component(job: JobSpec, judgment: MatchJudgment, kind: str, weight: int) -> ComponentScore:
-    ids = [r.id for r in job.requirements if r.kind == kind]
+    ids = [r.id for r in job.requirements if r.kind == kind and not r.hard_constraint]
     if not ids:
         return ComponentScore(points=0, max=0, why=f"The JD has no {kind}-have requirements.")
     level = {m.req_id: m.level for m in judgment.req_matches}

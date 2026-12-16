@@ -1,0 +1,17 @@
+Divya Nair
+divya.nair@example.com | +91 98765 00011
+
+SUMMARY
+Developer with 2 years of experience, interested in applied AI.
+
+EXPERIENCE
+Software Developer, Brightline Solutions (Aug 2023 - Present)
+- Built a document question-answering chatbot with a hosted language model and a vector database for an internal team; about 20 colleagues use it.
+- Wrote Python scripts and Flask endpoints for reporting dashboards.
+- Fixed bugs and wrote unit tests for a Django web app.
+
+EDUCATION
+B.E. Computer Science, 2023
+
+SKILLS
+Python, Flask, Django, SQL, LangChain
