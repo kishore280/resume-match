@@ -80,6 +80,20 @@ After changing an API model, run `npm run gen` in `web` (with the venv active). 
 
 A JD input that is valid `JobSpec` JSON skips the JD parse. Use this to feed the hiring plan tool's output.
 
+## Demo video
+
+[demo/resume-match-demo.mp4](demo/resume-match-demo.mp4) is a 54 second walkthrough: paste a job description, upload a DOCX resume, watch the live steps, then read the score, click a quote to find it in the redacted resume, and see the interview questions.
+
+The recording runs the real app (UI, redaction, quote checking, scoring) against `demo/mock_server.py`, which replays pre-written model answers so the recording does not depend on a rate-limited free model. To record again:
+
+```powershell
+pip install -r demo/requirements.txt
+python -m playwright install chromium
+python demo/make_demo.py --mock       # record the local app with canned replies
+python demo/make_demo.py --render     # re-cut the last recording in seconds
+python demo/make_demo.py              # record the live site (needs a working model)
+```
+
 ## Demo script (10 minutes)
 
 1. Say what it decides: shortlist, human review, hold or reject, with evidence.
