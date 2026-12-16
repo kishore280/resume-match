@@ -1,0 +1,25 @@
+Priya Raman
+priya.raman@example.com | +91 98765 43210 | linkedin.com/in/priyaraman
+Gender: Female
+Date of Birth: 12 March 1997
+Marital Status: Single
+
+SUMMARY
+Software engineer with 4 years of experience building backend systems and LLM agents. She works closely with product and backend teams, and her focus is reliability.
+
+EXPERIENCE
+Machine Learning Engineer, RouteWise Logistics (Jan 2023 - Present)
+- Designed and shipped a multi-step shipment-exception agent using tool calling and LangGraph; it now resolves 38% of exception tickets without human help.
+- Built an evaluation harness with 400 labeled tickets and regression checks in CI; caught 6 prompt regressions before release.
+- Cut LLM cost per ticket by 45% by routing simple cases to a smaller model and caching retrieval results.
+- Owned the Python FastAPI service, a Postgres schema and a Redis queue; added tracing with OpenTelemetry.
+
+Software Engineer, Finlytics (Jul 2021 - Dec 2022)
+- Built REST APIs in Python and Postgres for a reporting product used by 120 customers.
+- Introduced background job processing with Celery, reducing report latency from 40 s to 6 s.
+
+EDUCATION
+B.E. Computer Science, 2021
+
+SKILLS
+Python, FastAPI, Postgres, Redis, LangGraph, OpenTelemetry, Docker

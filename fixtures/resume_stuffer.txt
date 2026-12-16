@@ -1,0 +1,16 @@
+Rahul Verma
+rahul.v@example.com | +91 91234 56780
+
+OBJECTIVE
+Fresher seeking a role in AI.
+
+SKILLS
+Python, LLM, LangChain, LangGraph, RAG, agents, tool calling, evaluation, prompt engineering, FastAPI, Postgres, Redis, Temporal, Airflow, OpenTelemetry, Docker, Kubernetes, GenAI, Agentic AI, MLOps, vector databases, logistics, supply chain
+
+EXPERIENCE
+Intern, Local Training Institute (Jun 2024 - Aug 2024)
+- Attended sessions on machine learning and generative AI.
+- Helped prepare slides for a workshop.
+
+EDUCATION
+B.Sc. Mathematics, 2024

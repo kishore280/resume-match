@@ -1,0 +1,15 @@
+anthropic==2.21.0
+fastapi==0.168.1
+httpx2==2.18.1
+instructor==1.18.0
+openai==3.71.0
+pydantic==2.14.4
+pypdf==7.4.0
+pytest==9.2.0
+python-docx==1.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+spacy==3.8.21
+uvicorn==0.57.0
+presidio_analyzer==2.2.366
+presidio_anonymizer==2.2.366

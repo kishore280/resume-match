@@ -1,0 +1,16 @@
+AI Engineer, Agent Workflows (Bengaluru, hybrid)
+
+We are building agent workflows that automate back-office operations for logistics customers.
+
+You will design, ship and run LLM-based agents in production, own their reliability, and work with product and backend engineers.
+
+Required:
+- 3+ years of professional software engineering experience, with Python
+- Built and shipped LLM applications to production (tool calling, retrieval, or multi-step agents)
+- Evaluation of LLM output quality (test sets, regression checks, metrics)
+- Backend fundamentals: APIs, queues, databases, observability
+
+Preferred:
+- Experience with workflow orchestration (Temporal, Airflow, LangGraph or similar)
+- Logistics, supply chain or operations domain background
+- Experience reducing LLM cost or latency

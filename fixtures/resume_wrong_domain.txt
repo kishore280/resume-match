@@ -1,0 +1,21 @@
+Meera Iyer
+meera.iyer@example.com | +91 90000 11111
+
+SUMMARY
+Mobile developer with 6 years of experience in consumer Android and iOS apps.
+
+EXPERIENCE
+Senior Mobile Engineer, PhotoPlay (Mar 2020 - Present)
+- Led a team of 4 building the Android camera app used by 2 million monthly users, using Kotlin and Jetpack Compose.
+- Reduced cold start time by 35% and crash rate from 1.2% to 0.3%.
+- Set up CI and release automation with Fastlane.
+
+Mobile Engineer, Appify (Jun 2018 - Feb 2020)
+- Built iOS features in Swift for a food delivery client.
+- Wrote unit and UI tests; coverage rose to 80%.
+
+EDUCATION
+B.Tech Information Technology, 2018
+
+SKILLS
+Kotlin, Swift, Java, Jetpack Compose, Fastlane, Firebase
