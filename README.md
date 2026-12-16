@@ -2,6 +2,10 @@
 
 Recruiter decision support. A person makes the hiring decision.
 
+**Live demo: https://kishore-resume.netlify.app**
+
+The site is on Netlify. The API is on Render's free tier, which sleeps when idle, so the first load can take up to a minute. The demo uses free models, so scoring takes about a minute. Use the sample job description and sample resumes in the page. Do not enter real personal data.
+
 The model reads the job description (JD) and the resume and judges evidence. Code computes the score and the decision.
 Design: `docs/design/resume-match-scorer.md`.
 
